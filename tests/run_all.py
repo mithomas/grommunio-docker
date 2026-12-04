@@ -16,7 +16,7 @@ TESTS = [
     ("test_endpoints.py", "HTTP Ingress Endpoints & Content-Types"),
     ("test_admin_auth.py", "Grommunio Admin API & JWT Auth"),
     ("test_rspamd_auth.py", "Rspamd Dashboard Dedicated Auth"),
-    ("test_ldap_config.py", "Admin API LDAP Config & Disk Persistence"),
+    ("test_ldap_config.py", "Admin API LDAP Config & Persistence"),
     ("test_ldap.py", "OpenLDAP Integration & User Downsync"),
     ("test_webmail_security.py", "Webmail Root Ingress & Cookie Security"),
     ("test_mail_pipeline.py", "Exim -> Rspamd -> Gromox Pipeline & Spam History"),

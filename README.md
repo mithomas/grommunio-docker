@@ -326,7 +326,7 @@ A standalone test suite validating all container services, endpoints, credential
 | **`tests/test_live_status.py`** | Validates Admin UI Live Status (`:8081`), VTS telemetry, and hop-by-hop sanitization. |
 | **`tests/test_monitoring_logs.py`** | Validates Admin UI Monitoring logs (`:8081`), file readers, and Exim log replacement. |
 | **`tests/test_defaults.py`** | Validates Admin UI mailbox creation defaults (`:8081`), language, protocols, and quotas. |
-| **`tests/test_ldap_config.py`** | Validates default group mappings and that LDAP config changes persist to disk. |
+| **`tests/test_ldap_config.py`** | Validates default group mappings and that LDAP config changes persist. |
 | **`tests/test_ldap.py`** | Validates companion OpenLDAP (`:389`), directory search, and user mailbox downsync. |
 | **`tests/test_db_socket.py`** | Validates `DB_SOCKET` with a custom socket path (entrypoint, Gromox and Admin API; throwaway containers). |
 | **`tests/test_multidomain_delivery.py`** | Validates `DOMAINS` routing: primary, alias and secondary-domain mail reaches the mailbox (throwaway containers). |

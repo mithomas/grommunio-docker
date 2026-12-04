@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
 """
-Verification Test: Admin API LDAP Configuration & Disk Persistence
+Verification Test: Admin API LDAP Configuration & Database Persistence
 1. GET /system/mconf/ldap returns the default group mappings and LDAP enabled.
 2. A PUT (as the Admin UI save does) succeeds without permission errors, is returned by the next GET,
-   and is written to /etc/gromox/ldap_adaptor.cfg.
-3. The original configuration is restored and the restore is verified on disk.
+   and is persisted in the MariaDB default_orgparam table.
+3. The original configuration is restored and the restore is verified in the database.
 """
 import copy
 import sys
 
 from env_helper import admin_session, api, container_exec, wait_until
 
-CFG_PATH = "/etc/gromox/ldap_adaptor.cfg"
 PUT_PATH = "/system/mconf/ldap?force=true"
 
 
-def cfg_value(key):
-    res = container_exec("grep", "-E", f"^{key}=", CFG_PATH)
-    return res.stdout.strip().split("=", 1)[1] if res.returncode == 0 else None
+def db_value(key):
+    """Reads the persisted LDAP setting from the MariaDB default_orgparam table."""
+    query = (
+        "import os, sys; os.chdir('/usr/share/grommunio-admin-api'); "
+        "sys.path.insert(0, '/usr/share/grommunio-admin-api'); "
+        "from orm.domains import DefaultOrgParam; "
+        f"row = DefaultOrgParam.query.filter_by(key={key!r}).first(); "
+        "print(row.value if row else '')"
+    )
+    res = container_exec("python3", "-c", query)
+    return res.stdout.strip() if res.returncode == 0 and res.stdout.strip() else None
 
 
 def _get_display_name(session):
@@ -27,7 +34,7 @@ def _get_display_name(session):
 
 
 def check_ldap_config():
-    print("==> Checking Admin API LDAP configuration & disk persistence...")
+    print("==> Checking Admin API LDAP configuration & database persistence...")
     try:
         session = admin_session()
     except RuntimeError as ex:
@@ -90,15 +97,15 @@ def check_ldap_config():
                 )
                 return False
 
-        if cfg_value("ldap_user_displayname") != new_value:
-            print(f"    [-] {CFG_PATH} does not contain the saved value '{new_value}'.", file=sys.stderr)
+        if db_value("ldap_user_displayname") != new_value:
+            print(f"    [-] default_orgparam does not contain the saved value '{new_value}'.", file=sys.stderr)
             return False
-        print(f"    [+] Change persisted via API and on disk ({old_value} -> {new_value}).")
+        print(f"    [+] Change persisted via API and in database ({old_value} -> {new_value}).")
         ok = True
     finally:
         status, _ = api("PUT", PUT_PATH, body=original, session=session)
         restored_api = wait_until(lambda: _get_display_name(session) == (200, old_value), 5)
-        restored = status == 200 and restored_api and cfg_value("ldap_user_displayname") == old_value
+        restored = status == 200 and restored_api and db_value("ldap_user_displayname") == old_value
         if restored:
             print("    [+] Original configuration restored.")
         else:
