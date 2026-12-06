@@ -52,7 +52,7 @@ Designed for seamless integration into existing infrastructure:
 |  |  * CONTAINER EXIM (MTA :2525, Rspamd spamd filter, internal LMTP transport) |  |
 |  |  * PHP-FPM POOL (Dynamic: 25 max workers for 10 EAS pings + 5 webmail users)|  |
 |  |  * GROMMUNIO ADMIN API (uWSGI: 1 worker, 4 threads, queries :11335 direct)  |  |
-|  |  * GROMOX DAEMONS (http :10080, midb, zcore, event, delivery, delivery-queue) |  |
+|  |  * GROMOX DAEMONS (istore, http, midb, zcore, event, delivery, delivery-q)   |  |
 |  |  * REDIS (Local cache & session store, maxmemory 128MB, volatile-lru)       |  |
 |  |  * RSPAMD (Antispam daemon, controller on 127.0.0.1:11335)                  |  |
 |  |  * GROMMUNIO-BAYES-SYNC (Auto-trains Junk as spam & non-Junk moves as ham)  |  |

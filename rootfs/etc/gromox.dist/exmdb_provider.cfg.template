@@ -1,0 +1,2 @@
+# Gromox Information Store (exmdb_provider) configuration
+exmdb_hosts_allow = ::1 127.0.0.1 ::ffff:127.0.0.1

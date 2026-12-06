@@ -127,7 +127,7 @@ python3 tests/test_healthcheck.py
    - Permissions allow `grommunio` (member of `Debian-exim`, `adm`, `gromox`) to read all service logs while maintaining read-only rootfs isolation.
 
 6. **Container Lifecycle & Health Monitoring:**
-   - **Healthcheck:** The container defines a `HEALTHCHECK` running `/usr/local/bin/container-healthcheck.sh` every 30s. It verifies that `supervisorctl` responds, all 14 background services report `RUNNING`, the local webmail endpoint responds, and persistent volume disk space is adequate.
+   - **Healthcheck:** The container defines a `HEALTHCHECK` running `/usr/local/bin/container-healthcheck.sh` every 30s. It verifies that `supervisorctl` responds, all 15 background services report `RUNNING`, the local webmail, Admin API, Rspamd, and `exmdb` (`:5000`) endpoints respond, and persistent volume disk space is adequate.
    - **Graceful Termination:** Configured with `STOPSIGNAL SIGTERM` and `stop_grace_period: 30s` in Docker Compose. This ensures Supervisor executes its ordered shutdown cascade (reverse priority from Nginx down to Redis), preventing MAPI/SQLite transaction interruption or Redis snapshot corruption.
 
 7. **Automated Builds & Docker Hub CI/CD Pipeline:**

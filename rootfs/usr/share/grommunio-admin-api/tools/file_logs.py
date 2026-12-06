@@ -18,6 +18,7 @@ UNIT_MAP = {
     "exim4.service": "/var/log/exim4/mainlog",
     "grommunio-antispam.service": "/var/log/rspamd/rspamd.log",
     "gromox-http.service": "/var/log/gromox/http.log",
+    "gromox-istore.service": "/var/log/gromox/istore.log",
     "gromox-delivery.service": "/var/log/gromox/delivery.log",
     "gromox-delivery-queue.service": "/var/log/gromox/smtp.log",
     "gromox-event.service": "/var/log/gromox/event.log",

@@ -23,6 +23,9 @@ logs:
   Gromox http:
     format: file
     source: /var/log/gromox/http.log
+  Gromox istore:
+    format: file
+    source: /var/log/gromox/istore.log
   Gromox midb:
     format: file
     source: /var/log/gromox/midb.log

@@ -35,6 +35,11 @@ if ! curl -fs -o /dev/null --max-time 3 "http://127.0.0.1:${INTERNAL_RSPAMD_PORT
     exit 1
 fi
 
+if ! nc -z ::1 5000 >/dev/null 2>&1; then
+    echo "HEALTHCHECK FAILED: Gromox Information Store (exmdb) on port 5000 not accepting connections" >&2
+    exit 1
+fi
+
 # 3. Check persistent volume storage capacity (/var/log and /var/lib/gromox)
 LOW_SPACE=$(df -Pk /var/log /var/lib/gromox 2>/dev/null | awk 'NR > 1 {
     pct = $5; sub(/%/, "", pct);
